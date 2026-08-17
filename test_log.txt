@@ -1,0 +1,45 @@
+KET QUA TEST API - DEVCONNECT AUTHENTICATION SYSTEM
+
+===== 1. Đăng ký tài khoản thành công (POST /api/register) =====
+Status code: 201
+Response body: {
+  "id": 1,
+  "username": "yay_dev"
+}
+
+===== 2. Đăng ký trùng username (POST /api/register) =====
+Status code: 400
+Response body: {
+  "detail": "Username already exists"
+}
+
+===== 3. Đăng nhập thành công, nhận JWT (POST /api/login) =====
+Status code: 200
+Response body: {
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ5YXlfZGV2IiwiaWF0IjoxNzg2OTgwODYyLCJleHAiOjE3ODY5ODI2NjJ9.LZNu_pFrVG12LBZ4Wnn1uPtsk4Lq4DCKb0v7MiEig4A",
+  "token_type": "bearer"
+}
+
+===== 4. Đăng nhập sai mật khẩu (POST /api/login) =====
+Status code: 401
+Response body: {
+  "detail": "Invalid username or password"
+}
+
+===== 5. Gọi API /profile với JWT hợp lệ (GET /api/profile) =====
+Status code: 200
+Response body: {
+  "message": "Welcome, yay_dev!"
+}
+
+===== 6. Gọi API /profile với JWT không hợp lệ (GET /api/profile) =====
+Status code: 401
+Response body: {
+  "detail": "Invalid token"
+}
+
+===== 7. Gọi API /profile khi không có token (GET /api/profile) =====
+Status code: 401
+Response body: {
+  "detail": "Not authenticated"
+}
